@@ -33,34 +33,46 @@
       </header>
       <p class="settings-notice" id="status" role="status"></p>
       <div class="settings-grid">
-        <section class="settings-panel profile-photo" id="profile-photo" aria-labelledby="photo-title" hidden>
-          <div class="profile-photo-stage">
-            <div class="photo-frame">
-              <span class="photo-placeholder" aria-hidden="true"></span>
-              <button class="photo-open" id="photo-open" type="button" aria-label="View profile photo" aria-haspopup="dialog" hidden disabled>
-                <img id="photo-preview" alt="" width="128" height="128" />
-              </button>
-            </div>
-          </div>
-          <div class="settings-panel-body photo-controls">
-            <h3 id="photo-title">Profile photo</h3>
-            <p id="photo-file-detail" class="settings-help">JPEG or PNG, up to 2 MB</p>
-            <form id="photo-upload">
-              <div class="settings-actions">
-                <span class="photo-picker">
-                  <span aria-hidden="true">Choose photo</span>
-                  <input id="photo-file" type="file" accept="image/jpeg,image/png" aria-label="Choose photo" disabled />
-                </span>
-                <button type="submit" disabled hidden>Upload photo</button>
+        <div class="profile-sidebar">
+          <section class="settings-panel profile-photo" id="profile-photo" aria-labelledby="photo-title" hidden>
+            <div class="profile-photo-stage">
+              <div class="photo-frame">
+                <span class="photo-placeholder" aria-hidden="true"></span>
+                <button class="photo-open" id="photo-open" type="button" aria-label="View profile photo" aria-haspopup="dialog" hidden disabled>
+                  <img id="photo-preview" alt="" width="128" height="128" />
+                </button>
               </div>
-              <button id="remove-photo" type="button" class="settings-text-button" hidden>Remove photo</button>
-            </form>
-            <p class="settings-notice" id="photo-status" role="status"></p>
-          </div>
-          <div class="settings-panel-footer" id="photo-privacy-link" hidden>
-            <a class="settings-link" href="privacy.html#photo-visibility">Who can see my photo? <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </section>
+            </div>
+            <div class="settings-panel-body photo-controls">
+              <h3 id="photo-title">Profile photo</h3>
+              <p id="photo-file-detail" class="settings-help">JPEG or PNG, up to 2 MB</p>
+              <form id="photo-upload">
+                <div class="settings-actions">
+                  <span class="photo-picker">
+                    <span aria-hidden="true">Choose photo</span>
+                    <input id="photo-file" type="file" accept="image/jpeg,image/png" aria-label="Choose photo" disabled />
+                  </span>
+                  <button type="submit" disabled hidden>Upload photo</button>
+                </div>
+                <button id="remove-photo" type="button" class="settings-text-button" hidden>Remove photo</button>
+              </form>
+              <p class="settings-notice" id="photo-status" role="status"></p>
+            </div>
+            <div class="settings-panel-footer" id="photo-privacy-link" hidden>
+              <a class="settings-link" href="privacy.html#photo-visibility">Who can see my photo? <span aria-hidden="true">&#8594;</span></a>
+            </div>
+          </section>
+          <section class="settings-panel" id="profile-connections" aria-labelledby="connections-title" hidden>
+            <div class="settings-panel-body">
+              <div class="connections-heading">
+                <h3 id="connections-title">Connections</h3>
+                <span class="connections-count" id="connections-count" hidden></span>
+              </div>
+              <p class="settings-help" id="connections-status" role="status">Loading your connections…</p>
+              <ul class="connections-list" id="connections-list" role="list" hidden></ul>
+            </div>
+          </section>
+        </div>
         <form class="settings-panel" id="profile" hidden>
           <section class="settings-panel-body">
             <h3>Work and education</h3>

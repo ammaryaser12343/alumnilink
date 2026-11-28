@@ -21,6 +21,38 @@
   align-items: start;
   gap: 1.25rem;
 }
+.profile-sidebar {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+.connections-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.connections-count {
+  padding: .22rem .7rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.connections-list {
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.connections-list li {
+  padding: .55rem 0;
+  border-top: 1px solid var(--border);
+}
+.connections-list li:last-child {
+  padding-bottom: 0;
+}
 .privacy-grid {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }

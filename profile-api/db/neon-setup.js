@@ -25,7 +25,7 @@ async function main(){
   await client.query('GRANT UPDATE(name) ON skills TO '+role);
   await client.query('GRANT SELECT ON locations TO '+role);
   await client.query('GRANT SELECT(id,student_user_id,alumni_profile_id,status) ON contact_requests TO '+role);
-  await client.query('GRANT SELECT(id,role,account_status) ON users TO '+role);
+  await client.query('GRANT SELECT(id,name,role,account_status) ON users TO '+role);
   const seq=await client.query("SELECT pg_get_serial_sequence('skills','id') AS name");
   if(seq.rows[0].name) await client.query('GRANT USAGE,SELECT ON SEQUENCE '+seq.rows[0].name+' TO '+role);
   await client.query('COMMIT');

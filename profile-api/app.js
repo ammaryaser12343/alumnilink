@@ -60,6 +60,7 @@ function createApp({
         "/api/health",
         "/api/profiles",
         "/api/profiles/me",
+        "/api/profiles/me/connections",
         "/api/profiles/me/skills",
         "/api/profiles/me/privacy",
         "/api/profiles/me/status",
