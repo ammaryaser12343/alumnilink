@@ -3,6 +3,10 @@ const form = document.getElementById("profile");
 const toggle = document.getElementById("toggle-profile");
 const save = form.querySelector('[type="submit"]');
 const saveStatus = document.getElementById("profile-save-status");
+const connectionsPanel = document.getElementById("profile-connections");
+const connectionsCount = document.getElementById("connections-count");
+const connectionsList = document.getElementById("connections-list");
+const connectionsStatus = document.getElementById("connections-status");
 let current;
 form.elements.graduationYear.max = new Date().getUTCFullYear();
 
@@ -30,13 +34,37 @@ function render(profile) {
   if (!profile) window.profilePhoto.showBeforeCreation();
   if (profileLoaded) window.profilePhoto.load();
 }
+
+async function loadConnections() {
+  connectionsPanel.hidden = false;
+  try {
+    const { connections } = await request("/api/profiles/me/connections");
+    for (const name of connections) {
+      const item = document.createElement("li");
+      item.textContent = name;
+      connectionsList.append(item);
+    }
+    connectionsCount.textContent = connections.length;
+    connectionsCount.hidden = false;
+    connectionsList.hidden = connections.length === 0;
+    connectionsStatus.textContent = connections.length ? "" : "No connections yet.";
+    connectionsStatus.hidden = connections.length > 0;
+  } catch {
+    connectionsStatus.textContent = "Couldn’t load your connections.";
+  }
+}
+
 (async () => {
   try {
     render((await request("/api/profiles/me")).profile);
   } catch (error) {
-    if (error.code === "PROFILE_NOT_FOUND") render();
-    else message(error.message, true);
+    if (error.code !== "PROFILE_NOT_FOUND") {
+      message(error.message, true);
+      return;
+    }
+    render();
   }
+  await loadConnections();
 })();
 form.addEventListener("submit", async (event) => {
   event.preventDefault();

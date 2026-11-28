@@ -47,6 +47,27 @@ async function replaceSkills(db, profileId, names) {
 function createStore(db) {
   return {
     findProfile: (userId) => readProfile(db, userId),
+    async listConnections(userId) {
+      const { rows } = await db.query(
+        `SELECT u.name
+        FROM (
+          SELECT r.student_user_id AS id
+          FROM contact_requests r
+          JOIN alumni_profiles p ON p.id=r.alumni_profile_id
+          WHERE p.user_id=$1 AND r.status='accepted'
+          UNION
+          SELECT p.user_id AS id
+          FROM contact_requests r
+          JOIN alumni_profiles p ON p.id=r.alumni_profile_id
+          WHERE r.student_user_id=$1 AND r.status='accepted'
+        ) connections
+        JOIN users u ON u.id=connections.id
+        WHERE u.id<>$1 AND u.account_status='active'
+        ORDER BY u.name, u.id`,
+        [userId],
+      );
+      return rows.map(({ name }) => name);
+    },
     async getPhotoAudience(userId) {
       const { rows } = await db.query(
         "SELECT photo_audience FROM alumni_profiles WHERE user_id=$1",

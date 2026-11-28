@@ -37,6 +37,7 @@ Vercel loads the Express app exported by `app.js`. The same app is used by `serv
 | --- | --- | --- |
 | POST | /api/profiles | Create one profile for the authenticated Alumni account |
 | GET | /api/profiles/me | Read the owner's complete profile |
+| GET | /api/profiles/me/connections | List display names of the signed-in Alumni user's accepted contacts, once per account |
 | PATCH | /api/profiles/me | Update allowed fields, resolving changed location through Ammar |
 | GET / PUT | /api/profiles/me/skills | Read or atomically replace normalized skills |
 | GET / PATCH | /api/profiles/me/privacy | Read or update the owner's visibility choices |
@@ -60,6 +61,8 @@ Save the profile first, then use the Profile photo section. The owner route acce
 The object key is derived from the existing profile ID. Run `npm run db:migrate` to add `photo_audience` with a private default for existing and new profiles. Floci provisions a dedicated bucket and encrypts each photo before writing it because the emulator can serve unsigned object URLs. Its encryption key persists in the Floci Docker volume. On Vercel, connect a **private** Blob store to the Profile project. The backend uses the connected `BLOB_STORE_ID` or `BLOB_READ_WRITE_TOKEN`. Without storage configured, only the photo routes return a storage configuration error.
 
 ## Database migration
+
+Connections reads the existing accepted contact requests without changing them. For an existing restricted Profile database login, grant `SELECT (name)` on `public.users` to that login before enabling the feature in a deployment. No email column access is needed.
 
 Neon already contained users, locations, contact_requests, skills, alumni_skills and privacy_settings. The migration adds contact_email and location_id and retains the existing location text for compatible directory queries. A legacy skills array is imported once into normalized tables and retained as a recovery copy. Active code reads and writes the normalized tables. Missing visibility settings for non-seed profiles start hidden. Existing settings and the team’s seed privacy overrides remain intact.
 

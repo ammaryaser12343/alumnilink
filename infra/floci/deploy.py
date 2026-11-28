@@ -20,6 +20,7 @@ routes = [
     "GET /api/health",
     "POST /api/profiles",
     "GET /api/profiles/me",
+    "GET /api/profiles/me/connections",
     "PATCH /api/profiles/me",
     "PATCH /api/profiles/me/status",
     "GET /api/profiles/me/skills",

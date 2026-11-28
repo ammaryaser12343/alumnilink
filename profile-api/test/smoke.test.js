@@ -466,6 +466,33 @@ test("Profile and Privacy with real SQL and HTTP teammate test doubles", async (
       );
     },
   );
+  await t.test("connections only list the owner's accepted contacts once per account", async () => {
+    const alternate = await createStore(db).findProfile(userIds.other);
+    for (const [sender, target, status] of [
+      [userIds.other, profileId, "accepted"],
+      [userIds.alumni, alternate.id, "accepted"],
+      [userIds.stranger, profileId, "pending"],
+      [userIds.stranger, profileId, "declined"],
+      [userIds.stranger, alternate.id, "accepted"],
+    ]) {
+      await db.query(
+        "INSERT INTO contact_requests(id,student_user_id,alumni_profile_id,status) VALUES($1,$2,$3,$4)",
+        [randomUUID(), sender, target, status],
+      );
+    }
+
+    const route = "/api/profiles/me/connections";
+    assert.deepEqual(await api(route), {
+      status: 200,
+      body: { connections: ["other", "student"] },
+    });
+    assert.deepEqual(await api(route, "GET", null, "other"), {
+      status: 200,
+      body: { connections: ["alumni", "stranger"] },
+    });
+    assert.equal((await api(route, "GET", null, null)).status, 401);
+    assert.equal((await api(route, "GET", null, "student")).status, 403);
+  });
   await t.test("an Alumni sender can reveal accepted contact details for another Alum", async () => {
     const requestId = randomUUID();
     await db.query(

@@ -100,6 +100,9 @@ function createProfilesController({ store, locations, photos }) {
     async getProfile(req, res) {
       res.json({ profile: requireProfile(await store.findProfile(req.userId)) });
     },
+    async getConnections(req, res) {
+      res.json({ connections: await store.listConnections(req.userId) });
+    },
     async updateProfile(req, res) {
       requireProfile(await store.findProfile(req.userId));
       res.json({

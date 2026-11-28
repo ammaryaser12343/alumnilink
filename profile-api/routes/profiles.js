@@ -28,6 +28,7 @@ function createProfilesRouter({ store, locations, photos, requireAlumni, require
   router.post(root, requireAlumni, controller.createProfile);
   router.get(root + "/me", requireAlumni, controller.getProfile);
   router.patch(root + "/me", requireAlumni, controller.updateProfile);
+  router.get(root + "/me/connections", requireAlumni, controller.getConnections);
   router.get(root + "/me/skills", requireAlumni, controller.getSkills);
   router.put(root + "/me/skills", requireAlumni, controller.replaceSkills);
   router.get(root + "/me/privacy", requireAlumni, controller.getPrivacy);
